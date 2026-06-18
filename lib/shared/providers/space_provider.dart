@@ -31,4 +31,24 @@ class SpaceProvider extends ChangeNotifier {
   ];
 
   List<Space> get spaces => _spaces;
+
+  void addSpace(Space space) {
+    _spaces.add(space);
+    notifyListeners();
+  }
+
+  void deleteSpace(String id) {
+    _spaces.removeWhere((space) => space.id == id);
+    notifyListeners();
+  }
+
+  void activateSpace(String id) {
+    for (int i = 0; i < _spaces.length; i++) {
+      _spaces[i] = _spaces[i].copyWith(
+        isActive: _spaces[i].id == id,
+      );
+    }
+
+    notifyListeners();
+  }
 }

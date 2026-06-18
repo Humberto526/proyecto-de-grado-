@@ -1,48 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../../shared/providers/file_provider.dart';
 import '../../files/presentation/file_list_screen.dart';
 
 class CategoryScreen extends StatelessWidget {
-  const CategoryScreen({super.key});
+  final String categoryName;
+
+  const CategoryScreen({
+    super.key,
+    required this.categoryName,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final fileProvider = context.watch<FileProvider>();
+
     final sources = [
       {
         'name': 'WhatsApp',
         'icon': Icons.chat,
-        'files': 15,
+        'files': fileProvider.getFilesBySource('WhatsApp'),
       },
       {
         'name': 'Chrome',
         'icon': Icons.language,
-        'files': 8,
+        'files': fileProvider.getFilesBySource('Chrome'),
       },
       {
         'name': 'Gmail',
         'icon': Icons.mail,
-        'files': 4,
+        'files': fileProvider.getFilesBySource('Gmail'),
       },
       {
         'name': 'Telegram',
         'icon': Icons.send,
-        'files': 12,
+        'files': fileProvider.getFilesBySource('Telegram'),
       },
       {
         'name': 'Drive',
         'icon': Icons.cloud,
-        'files': 6,
+        'files': fileProvider.getFilesBySource('Drive'),
       },
       {
         'name': 'Bluetooth',
         'icon': Icons.bluetooth,
-        'files': 2,
+        'files': fileProvider.getFilesBySource('Bluetooth'),
       },
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Documentos'),
+        title: Text(categoryName),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
@@ -71,7 +80,9 @@ class CategoryScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const FileListScreen(),
+                    builder: (_) => FileListScreen(
+                      sourceName: source['name'] as String,
+                    ),
                   ),
                 );
               },

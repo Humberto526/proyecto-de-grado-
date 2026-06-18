@@ -1,32 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import 'app/app.dart';
+import 'shared/providers/file_provider.dart';
+import 'shared/providers/space_provider.dart';
+
 void main() {
-  runApp(const MiApp());
-  runApp(const EspaciosApp());
-}
-
-class MiApp extends StatelessWidget {
-  const MiApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Mi Proyecto',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Mi Primera App Flutter'),
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SpaceProvider(),
         ),
-        body: const Center(
-          child: Text(
-            'Hola Mundo',
-            style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+
+        ChangeNotifierProvider(
+          create: (_) => FileProvider(),
         ),
-      ),
-    );
-  }
+      ],
+      child: const EspaciosApp(),
+    ),
+  );
 }

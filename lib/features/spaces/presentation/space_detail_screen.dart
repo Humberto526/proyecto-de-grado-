@@ -1,43 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../../shared/providers/file_provider.dart';
 import '../../categories/presentation/category_screen.dart';
 
 class SpaceDetailScreen extends StatelessWidget {
-  const SpaceDetailScreen({super.key});
+  final String spaceName;
+
+  const SpaceDetailScreen({
+    super.key,
+    required this.spaceName,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final fileProvider = context.watch<FileProvider>();
+
     final categories = [
       {
         'name': 'Documentos',
         'icon': Icons.description,
-        'count': 12,
+        'count': fileProvider.getFilesByCategory('Documentos'),
       },
       {
         'name': 'Imágenes',
         'icon': Icons.image,
-        'count': 34,
+        'count': fileProvider.getFilesByCategory('Imágenes'),
       },
       {
         'name': 'Videos',
         'icon': Icons.videocam,
-        'count': 6,
+        'count': fileProvider.getFilesByCategory('Videos'),
       },
       {
         'name': 'Audios',
         'icon': Icons.audiotrack,
-        'count': 2,
+        'count': fileProvider.getFilesByCategory('Audios'),
       },
       {
         'name': 'Descargas',
         'icon': Icons.download,
-        'count': 8,
+        'count': fileProvider.getFilesByCategory('Descargas'),
       },
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Académico'),
+        title: Text(spaceName),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
@@ -66,7 +75,9 @@ class SpaceDetailScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const CategoryScreen(),
+                    builder: (_) => CategoryScreen(
+                      categoryName: category['name'] as String,
+                    ),
                   ),
                 );
               },

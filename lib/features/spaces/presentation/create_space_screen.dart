@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../../../core/constants/app_colors.dart';
+import '../../../../shared/models/space.dart';
+import '../../../../shared/providers/space_provider.dart';
 
 class CreateSpaceScreen extends StatefulWidget {
   const CreateSpaceScreen({super.key});
@@ -12,7 +16,6 @@ class _CreateSpaceScreenState extends State<CreateSpaceScreen> {
   final TextEditingController nameController = TextEditingController();
 
   Color selectedColor = Colors.blue;
-
   IconData selectedIcon = Icons.folder;
 
   final List<Color> colors = [
@@ -41,7 +44,6 @@ class _CreateSpaceScreenState extends State<CreateSpaceScreen> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -60,6 +62,9 @@ class _CreateSpaceScreenState extends State<CreateSpaceScreen> {
                 hintText: 'Ejemplo: Académico',
                 border: OutlineInputBorder(),
               ),
+              onChanged: (_) {
+                setState(() {});
+              },
             ),
 
             const SizedBox(height: 25),
@@ -122,7 +127,7 @@ class _CreateSpaceScreenState extends State<CreateSpaceScreen> {
                     height: 60,
                     decoration: BoxDecoration(
                       color: selectedIcon == icon
-                          ? selectedColor.withOpacity(0.2)
+                          ? selectedColor.withValues(alpha: 0.2)
                           : Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(16),
                     ),
@@ -166,7 +171,35 @@ class _CreateSpaceScreenState extends State<CreateSpaceScreen> {
                     vertical: 16,
                   ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  if (nameController.text.trim().isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Ingresa un nombre para el espacio',
+                        ),
+                      ),
+                    );
+                    return;
+                  }
+
+                  final newSpace = Space(
+                    id: DateTime.now()
+                        .millisecondsSinceEpoch
+                        .toString(),
+                    name: nameController.text.trim(),
+                    files: 0,
+                    color: selectedColor,
+                    icon: selectedIcon,
+                    isActive: false,
+                  );
+
+                  context
+                      .read<SpaceProvider>()
+                      .addSpace(newSpace);
+
+                  Navigator.pop(context);
+                },
                 child: const Text(
                   'Crear Espacio',
                 ),
